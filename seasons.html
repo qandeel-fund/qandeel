@@ -1182,5 +1182,654 @@ document.addEventListener('DOMContentLoaded', function() {
 });
     </script>
 
+<style>
+
+/* ==========================================
+   QANDEEL ANIMATIONS
+   الحركات التفاعلية لبرامج قنديل
+   ========================================== */
+
+
+/* 1. حركة بطاقات البرامج */
+
+.season-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.season-icon {
+    transition: transform 0.4s ease,
+                background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.season-tag {
+    transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+
+    .season-card:not(.disabled):hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(42, 86, 71, 0.12);
+    }
+
+    .season-card:not(.disabled):hover .season-icon {
+        transform: rotate(-8deg) scale(1.12);
+        background-color: #2A5647;
+        color: #ffffff;
+    }
+
+    .season-card:not(.disabled):hover .season-tag {
+        transform: scale(1.05);
+    }
+
+}
+
+.season-card:not(.disabled):active {
+    transform: scale(0.96);
+}
+
+
+/* 2. الانتقال الناعم بين الصفحات */
+
+@keyframes qPageEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.page-view.active {
+    animation: qPageEnter 0.45s ease both;
+}
+
+
+/* 3. حركة زر العودة */
+
+.back-btn {
+    transition: transform 0.25s ease,
+                background-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.back-btn:active {
+    transform: scale(0.95);
+}
+
+.back-btn i {
+    transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+
+    .back-btn:hover {
+        box-shadow: 0 5px 15px rgba(42, 86, 71, 0.15);
+    }
+
+    .back-btn:hover i {
+        transform: translateX(4px);
+    }
+
+}
+
+
+/* 4. ظهور الأقسام عند التمرير */
+
+.q-scroll-reveal {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity 0.5s ease,
+                translate 0.5s ease;
+}
+
+.q-scroll-reveal.q-show {
+    opacity: 1;
+    translate: 0 0;
+}
+
+
+/* 5. حركة الأهداف المنجزة */
+
+@keyframes qGoalEnter {
+
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+@keyframes qCheckPop {
+
+    0% {
+        transform: scale(0);
+    }
+
+    65% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+.goals-list li {
+    transition: transform 0.25s ease,
+                background-color 0.25s ease;
+}
+
+.goals-section.q-play .goals-list li {
+    animation: qGoalEnter 0.45s ease both;
+    animation-delay: var(--q-delay, 0ms);
+}
+
+.goals-section.q-play .goals-list li i {
+    animation: qCheckPop 0.45s ease both;
+    animation-delay: calc(var(--q-delay, 0ms) + 150ms);
+}
+
+@media (hover: hover) {
+
+    .goals-list li:hover {
+        transform: translateX(-4px);
+        background-color: rgba(42, 86, 71, 0.10);
+    }
+
+}
+
+.goals-list li:active {
+    transform: scale(0.98);
+}
+
+
+/* 6. حركة منصة التتويج */
+
+@keyframes qPodiumRise {
+
+    from {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+
+}
+
+@keyframes qWinnerEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+.champions-section .podium-block {
+    transform-origin: bottom center;
+}
+
+.champions-section .category-column.q-play .podium-block {
+    animation: qPodiumRise 0.75s cubic-bezier(.2,.7,.3,1) both;
+    animation-delay: var(--q-podium-delay, 0ms);
+}
+
+.champions-section .category-column.q-play .podium-avatar-wrapper,
+.champions-section .category-column.q-play .podium-name {
+    animation: qWinnerEnter 0.45s ease both;
+    animation-delay: calc(var(--q-podium-delay, 0ms) + 450ms);
+}
+
+.champions-section .step-3 {
+    --q-podium-delay: 0ms;
+}
+
+.champions-section .step-2 {
+    --q-podium-delay: 150ms;
+}
+
+.champions-section .step-1 {
+    --q-podium-delay: 300ms;
+}
+
+.champions-section .podium-avatar {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.champions-section .category-column {
+    transition: box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+
+    .champions-section .podium-avatar:hover {
+        transform: scale(1.12);
+        box-shadow: 0 5px 15px rgba(210, 179, 114, 0.5);
+    }
+
+    .champions-section .category-column:hover {
+        box-shadow: 0 6px 18px rgba(42, 86, 71, 0.08);
+    }
+
+}
+
+
+/* 7. حركة ذهبية للمركز الأول */
+
+@keyframes qGoldGlow {
+
+    0%, 100% {
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(210, 179, 114, 0.65);
+    }
+
+}
+
+.champions-section .category-column.q-play .step-1 .podium-avatar {
+    animation: qGoldGlow 1.5s ease 1s 2;
+}
+
+
+/* 8. حركة القوائم المنسدلة */
+
+.category-btn {
+    transition: background-color 0.25s ease,
+                transform 0.2s ease;
+}
+
+.category-btn:active {
+    transform: scale(0.98);
+}
+
+.category-item.active .category-btn {
+    background-color: rgba(42, 86, 71, 0.10);
+}
+
+@keyframes qParticipantEnter {
+
+    from {
+        opacity: 0;
+        translate: 0 8px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+.category-item.active .participants-tags-grid > span {
+    animation: qParticipantEnter 0.35s ease both;
+    animation-delay: var(--q-name-delay, 0ms);
+}
+
+.participants-tags-grid > span {
+    transition: transform 0.2s ease,
+                background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+
+    .participants-tags-grid > span:hover {
+        background-color: rgba(210, 179, 114, 0.15);
+        border-color: #D2B372;
+        transform: translateY(-2px);
+    }
+
+}
+
+.participants-tags-grid > span:active {
+    transform: scale(0.96);
+}
+
+.participants-tags-grid > span.active {
+    background-color: rgba(210, 179, 114, 0.20);
+    border-color: #D2B372;
+    z-index: 301;
+}
+
+
+/* 9. حركة معرض عدسة مصياف */
+
+.gallery-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+    transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+
+    .gallery-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 18px rgba(42, 86, 71, 0.12);
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.09);
+    }
+
+}
+
+.gallery-card:active {
+    transform: scale(0.97);
+}
+
+@keyframes qGalleryEnter {
+
+    from {
+        opacity: 0;
+        translate: 0 15px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+.gallery-section.q-play .gallery-card {
+    animation: qGalleryEnter 0.5s ease both;
+    animation-delay: var(--q-delay, 0ms);
+}
+
+
+/* 10. حركة القلب عند الإعجاب */
+
+@keyframes qHeartPop {
+
+    0% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.5) rotate(-12deg);
+    }
+
+    65% {
+        transform: scale(0.9) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+.like-btn.q-heart-pop i {
+    animation: qHeartPop 0.45s ease both;
+}
+
+@keyframes qLikeNumber {
+
+    from {
+        opacity: 0.4;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.like-count.q-number-pop {
+    animation: qLikeNumber 0.3s ease both;
+}
+
+
+/* 11. حركة تكبير الصور */
+
+.modal-content {
+    transform: scale(0.88);
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(.2,.7,.3,1),
+                opacity 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-close {
+    transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+
+    .modal-close:hover {
+        transform: rotate(90deg);
+    }
+
+}
+
+
+/* 12. حركة ظهور عناوين الأقسام */
+
+.section-title {
+    transition: opacity 0.4s ease;
+}
+
+
+/* 13. احترام إعدادات تقليل الحركة */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .page-view,
+    .page-view *,
+    .modal-overlay,
+    .modal-overlay * {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .q-scroll-reveal {
+        opacity: 1;
+        translate: none;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+/* ==========================================
+   QANDEEL INTERACTIVE ANIMATIONS
+   ========================================== */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+
+    /* 1. ترتيب ظهور الأهداف */
+
+    document.querySelectorAll('.goals-list li')
+        .forEach((item, index) => {
+
+            item.style.setProperty(
+                '--q-delay',
+                `${index * 100}ms`
+            );
+
+        });
+
+
+    /* 2. ترتيب ظهور صور المعرض */
+
+    document.querySelectorAll('.gallery-card')
+        .forEach((card, index) => {
+
+            card.style.setProperty(
+                '--q-delay',
+                `${index * 90}ms`
+            );
+
+        });
+
+
+    /* 3. ترتيب ظهور أسماء المشاركين */
+
+    document.querySelectorAll('.participants-tags-grid')
+        .forEach(grid => {
+
+            grid.querySelectorAll(':scope > span')
+                .forEach((tag, index) => {
+
+                    tag.style.setProperty(
+                        '--q-name-delay',
+                        `${Math.min(index * 25, 400)}ms`
+                    );
+
+                });
+
+        });
+
+
+    /* 4. تشغيل الأنميشن عند الوصول للأقسام */
+
+    const animatedElements = document.querySelectorAll(
+
+        '.goals-section, ' +
+        '.champions-section, ' +
+        '.champions-section .category-column, ' +
+        '.accordion-section, ' +
+        '.gallery-section'
+
+    );
+
+
+    if (
+        !reducedMotion.matches &&
+        'IntersectionObserver' in window
+    ) {
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('q-show');
+                    entry.target.classList.add('q-play');
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.08
+        });
+
+
+        animatedElements.forEach(element => {
+
+            element.classList.add('q-scroll-reveal');
+            observer.observe(element);
+
+        });
+
+    }
+
+
+    /* 5. حركة القلب والعدد عند الإعجاب */
+
+    document.querySelectorAll('.like-btn')
+        .forEach(button => {
+
+            button.addEventListener('click', function () {
+
+                const count = button.nextElementSibling;
+
+                button.classList.remove('q-heart-pop');
+
+                void button.offsetWidth;
+
+                if (button.classList.contains('liked')) {
+
+                    button.classList.add('q-heart-pop');
+
+                }
+
+                if (count) {
+
+                    count.classList.remove('q-number-pop');
+
+                    void count.offsetWidth;
+
+                    count.classList.add('q-number-pop');
+
+                }
+
+            });
+
+        });
+
+
+    /* 6. إغلاق الصورة المكبرة بزر Escape */
+
+    document.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape') {
+
+            const modal = document.getElementById('imageModal');
+
+            if (modal && modal.classList.contains('active')) {
+
+                closeModal();
+
+            }
+
+        }
+
+    });
+
+});
+
+</script>
+
 </body>
 </html>
